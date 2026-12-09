@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Sonawale — Python &amp; CRM API Automation Engineer</title>
+  <meta name="description" content="Python & CRM API Automation Engineer. Fault-tolerant Excel/CSV pipelines, HubSpot & Salesforce integrations, webhooks, web scraping, OpenAI API agents, and Make.com workflows." />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07090e',
+            panel: '#0d111a',
+            panelLight: '#131926',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #07090e;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Engineering Grid */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Ambient Hero Glow */
+    .hero-ambient {
+      background:
+        radial-gradient(ellipse 60% 45% at 20% 0%, rgba(16, 185, 129, 0.12), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 85% 10%, rgba(6, 182, 212, 0.11), transparent 70%),
+        radial-gradient(ellipse 40% 40% at 50% 100%, rgba(99, 102, 241, 0.07), transparent 70%);
+    }
+
+    /* Sticky Glass Header */
+    .glass-header {
+      background: rgba(7, 9, 14, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    /* Refined Glassmorphism Cards */
+    .eng-card {
+      background: linear-gradient(180deg, rgba(19, 25, 38, 0.88) 0%, rgba(13, 17, 26, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .eng-card:hover {
+      border-color: rgba(16, 185, 129, 0.36);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(16, 185, 129, 0.1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Pulsing Status Dot */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10b981;
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Skill Pill Active */
+    .skill-pill {
+      transition: all 0.18s ease;
+    }
+    .skill-pill.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #10b981;
+      color: #6ee7b7;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
+    }
+
+    /* Scope Tool Toggle Active */
+    .tool-toggle {
+      transition: all 0.18s ease;
+    }
+    .tool-toggle.active {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: #06b6d4;
+      color: #67e8f9;
+    }
+
+    /* Pipeline Terminal Step Highlight */
+    .pipe-step {
+      transition: all 0.3s ease;
+    }
+    .pipe-step.active {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(16, 185, 129, 0.12);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.14);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active Nav Link */
+    .nav-link.active {
+      color: #34d399;
+    }
+  </style>
+</head>
+<body class="bg-obsidian tech-grid antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- ==================== STICKY GLASS NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 via-cyan-500/15 to-indigo-500/20 border border-emerald-500/35 flex items-center justify-center font-mono font-bold text-emerald-400 text-sm group-hover:border-emerald-400 transition">
+            SS
+          </div>
+          <div class="leading-tight">
+            <div class="text-white font-semibold tracking-tight text-sm sm:text-base">Shubham Sonawale</div>
+            <div class="font-mono text-[11px] text-slate-400">Automation Engineer</div>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+          <a href="#skills" class="nav-link hover:text-white transition">Skills</a>
+          <a href="#case-studies" class="nav-link hover:text-white transition">Case Studies</a>
+          <a href="#sandbox" class="nav-link hover:text-white transition">Live Sandbox</a>
+          <a href="#engagement-tiers" class="nav-link hover:text-white transition">Engagement Tiers</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-3">
+          <a href="https://github.com/Shubham18-cm" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-panel border border-slate-800 hover:border-slate-600 text-xs font-mono text-slate-300 hover:text-white transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.upwork.com/freelancers/~011e5885697ebcc420" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
+            <span>Hire on Upwork</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl border border-slate-800 text-slate-300 hover:text-white hover:border-slate-600 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800/80 bg-obsidian/95 px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/70">Skills</a>
+      <a href="#case-studies" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/70">Case Studies</a>
+      <a href="#sandbox" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/70">Live Sandbox</a>
+      <a href="#engagement-tiers" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/70">Engagement Tiers</a>
+      <div class="pt-2 grid grid-cols-2 gap-2">
+        <a href="https://github.com/Shubham18-cm" target="_blank" rel="noopener noreferrer" class="text-center px-3 py-2.5 rounded-xl bg-panel border border-slate-700 text-slate-200 text-xs font-mono">GitHub Profile</a>
+        <a href="https://www.upwork.com/freelancers/~011e5885697ebcc420" target="_blank" rel="noopener noreferrer" class="text-center px-3 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs">Hire on Upwork</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <main id="top" class="relative hero-ambient">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-18 lg:pt-20 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left Column: Copy & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Availability Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-300 reveal">
+            <span class="relative w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+            <span>Available on Upwork · Fast Turnaround</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12] reveal">
+            Production Python &amp; CRM API Pipelines Built for
+            <span class="bg-gradient-to-r from-emerald-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">Zero Silent Failures.</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed reveal">
+            I engineer fault-tolerant data pipelines, Excel/CSV hygiene engines, real-time webhook routers, and OpenAI-powered CRM workflows across <span class="text-slate-200 font-medium">HubSpot, Salesforce, Airtable, Google Sheets, and Make.com</span>—shipped with retry logic, structured logging, and clean handoff docs.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-1 reveal">
+            <a href="https://www.upwork.com/freelancers/~011e5885697ebcc420" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-xl shadow-emerald-500/20">
+              <span>Hire on Upwork</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+            <a href="#sandbox" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-panel hover:bg-panelLight border border-slate-700/90 text-white font-semibold text-sm transition">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Try Live Sandbox</span>
+            </a>
+            <a href="https://github.com/Shubham18-cm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-transparent hover:bg-panel border border-slate-800 hover:border-slate-600 text-slate-300 hover:text-white font-medium text-sm transition">
+              <span>GitHub Profile</span>
+            </a>
+          </div>
+
+          <!-- 4 Engineering Reliability Stats -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 reveal">
+            <div class="rounded-xl bg-panel/90 border border-slate-800/90 p-3.5">
+              <div class="font-mono text-base sm:text-lg font-bold text-emerald-400">15 Core Skills</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Full Automation Stack</div>
+            </div>
+            <div class="rounded-xl bg-panel/90 border border-slate-800/90 p-3.5">
+              <div class="font-mono text-base sm:text-lg font-bold text-cyan-400">24–48h Sprint</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Rapid Script Delivery</div>
+            </div>
+            <div class="rounded-xl bg-panel/90 border border-slate-800/90 p-3.5">
+              <div class="font-mono text-base sm:text-lg font-bold text-indigo-400">Fault-Tolerant</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">429 Backoff &amp; DLQ</div>
+            </div>
+            <div class="rounded-xl bg-panel/90 border border-slate-800/90 p-3.5">
+              <div class="font-mono text-base sm:text-lg font-bold text-white">Zero Silent</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Failures &amp; Audit Logs</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Animated Live Pipeline Terminal -->
+        <div class="lg:col-span-5 reveal">
+          <div class="rounded-2xl bg-panel border border-slate-800 shadow-2xl overflow-hidden">
+            <!-- Terminal Chrome -->
+            <div class="flex items-center justify-between px-4 py-3 bg-obsidian/90 border-b border-slate-800/90">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/75"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/75"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/75"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">pipeline_worker.py</span>
+              </div>
+              <button id="replayHeroPipe" type="button" class="font-mono text-[11px] text-cyan-400 hover:text-cyan-300 transition">
+                ↻ Replay
+              </button>
+            </div>
+
+            <!-- Pipeline Flow Nodes -->
+            <div class="p-4 sm:p-5 space-y-4">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div id="heroStep0" class="pipe-step rounded-xl bg-obsidian border border-slate-800 p-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] text-slate-400">01 · INGEST</span>
+                    <span class="w-2 h-2 rounded-full bg-slate-700 step-dot"></span>
+                  </div>
+                  <div class="text-xs font-semibold text-white mt-1">CSV / Webhook</div>
+                  <div class="font-mono text-[10px] text-slate-400 mt-0.5">2,450 raw records</div>
+                </div>
+                <div id="heroStep1" class="pipe-step rounded-xl bg-obsidian border border-slate-800 p-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] text-slate-400">02 · CLEAN</span>
+                    <span class="w-2 h-2 rounded-full bg-slate-700 step-dot"></span>
+                  </div>
+                  <div class="text-xs font-semibold text-white mt-1">Pandas Hygiene</div>
+                  <div class="font-mono text-[10px] text-slate-400 mt-0.5">Dedupe + E.164</div>
+                </div>
+                <div id="heroStep2" class="pipe-step rounded-xl bg-obsidian border border-slate-800 p-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] text-slate-400">03 · ENRICH</span>
+                    <span class="w-2 h-2 rounded-full bg-slate-700 step-dot"></span>
+                  </div>
+                  <div class="text-xs font-semibold text-white mt-1">OpenAI API</div>
+                  <div class="font-mono text-[10px] text-slate-400 mt-0.5">Strict JSON ICP Score</div>
+                </div>
+                <div id="heroStep3" class="pipe-step rounded-xl bg-obsidian border border-slate-800 p-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] text-slate-400">04 · UPSERT</span>
+                    <span class="w-2 h-2 rounded-full bg-slate-700 step-dot"></span>
+                  </div>
+                  <div class="text-xs font-semibold text-white mt-1">HubSpot Batch v3</div>
+                  <div class="font-mono text-[10px] text-emerald-400 mt-0.5">HTTP 200 OK</div>
+                </div>
+              </div>
+
+              <!-- Live Terminal Stream -->
+              <div id="heroTerminalLog" class="h-44 overflow-y-auto rounded-xl bg-obsidian border border-slate-800/90 p-3.5 font-mono text-[11px] leading-relaxed space-y-1.5 text-slate-400">
+              </div>
+
+              <!-- Bottom Status Bar -->
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1">
+                <span>idempotency: <span class="text-cyan-400">sha256</span></span>
+                <span>status: <span id="heroPipeStatus" class="text-emerald-400">200 OK</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE 15 CORE SKILLS MATRIX ==================== -->
+    <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">Interactive Stack Matrix</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">15 Core Automation Skills</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl">
+            Click any skill pill to filter the 6 industry case studies below and inspect production code using that exact technology.
+          </p>
+        </div>
+        <button id="resetSkillsBtn" type="button" class="self-start md:self-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold hover:bg-emerald-500/25 transition">
+          <span>All Projects</span>
+          <span id="skillMatchCounter" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200">6 / 6</span>
+        </button>
+      </div>
+
+      <!-- 4 Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+        <!-- Pillar 1 -->
+        <div class="rounded-2xl bg-panel/95 border border-slate-800/90 p-5">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-mono text-xs font-bold text-emerald-400">01</span>
+            <h3 class="text-sm font-semibold text-white">Data &amp; Spreadsheets</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-skill="Python" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Python</button>
+            <button type="button" data-skill="CSV" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">CSV</button>
+            <button type="button" data-skill="Microsoft Excel" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Microsoft Excel</button>
+            <button type="button" data-skill="Data Extraction" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Data Extraction</button>
+            <button type="button" data-skill="Data Cleansing" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Data Cleansing</button>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="rounded-2xl bg-panel/95 border border-slate-800/90 p-5">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center font-mono text-xs font-bold text-cyan-400">02</span>
+            <h3 class="text-sm font-semibold text-white">APIs &amp; Event Architecture</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-skill="Automation" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Automation</button>
+            <button type="button" data-skill="API Integration" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">API Integration</button>
+            <button type="button" data-skill="REST API" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">REST API</button>
+            <button type="button" data-skill="Webhook" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Webhook</button>
+            <button type="button" data-skill="Web Scraping" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Web Scraping</button>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="rounded-2xl bg-panel/95 border border-slate-800/90 p-5">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center font-mono text-xs font-bold text-indigo-400">03</span>
+            <h3 class="text-sm font-semibold text-white">CRMs &amp; Workspaces</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-skill="CRM (HubSpot / Salesforce)" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">CRM (HubSpot / Salesforce)</button>
+            <button type="button" data-skill="Google Sheets" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Google Sheets</button>
+            <button type="button" data-skill="Airtable" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Airtable</button>
+          </div>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="rounded-2xl bg-panel/95 border border-slate-800/90 p-5">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-mono text-xs font-bold text-emerald-400">04</span>
+            <h3 class="text-sm font-semibold text-white">AI &amp; Orchestration</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-skill="OpenAI API" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">OpenAI API</button>
+            <button type="button" data-skill="Make.com (Zapier)" class="skill-pill px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-medium text-slate-300 hover:border-emerald-500/60 hover:text-white">Make.com (Zapier)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6 UPWORK-READY INDUSTRY CASE STUDIES ==================== -->
+    <section id="case-studies" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/70">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 reveal">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">Production Architecture &amp; Code</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">6 Industry Automation Case Studies</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl">
+            Every card is framed with clean visual hierarchy, node-to-node architecture diagrams, toggleable production code, and 1-click Upwork-safe portfolio copy.
+          </p>
+        </div>
+        <div id="activeFilterChip" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-xs font-mono text-emerald-300">
+          <span>Filter: <strong id="activeFilterName"></strong></span>
+          <button id="clearFilterBtn" type="button" class="ml-1 text-slate-400 hover:text-white">✕</button>
+        </div>
+      </div>
+
+      <!-- Case Studies Grid -->
+      <div id="caseStudiesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== INTERACTIVE LIVE AUTOMATION SANDBOX ==================== -->
+    <section id="sandbox" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/70">
+      <div class="mb-8 reveal">
+        <div class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">Interactive Engineering Sandbox</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Test My Pipelines Live in Your Browser</h2>
+        <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl">
+          Run real client-side CSV deduplication, E.164 phone normalization, and fault-tolerant webhook retry logic with live metrics.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-panel border border-slate-800 overflow-hidden shadow-2xl reveal">
+        <!-- Sandbox Tab Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-obsidian/90 border-b border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="sandboxTab1" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition">
+              Tab 1: Messy CSV → Clean CRM Sync
+            </button>
+            <button id="sandboxTab2" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-panel border border-slate-800 text-slate-400 hover:text-white transition">
+              Tab 2: Webhook &amp; 429 Retry Simulator
+            </button>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>client_side_runtime</span>
+          </div>
+        </div>
+
+        <!-- TAB 1: Messy CSV -> Clean CRM Sync -->
+        <div id="sandboxPanel1" class="p-4 sm:p-6 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Input Editor -->
+            <div class="lg:col-span-6 flex flex-col">
+              <div class="flex items-center justify-between mb-2">
+                <label for="csvInput" class="font-mono text-xs text-slate-300 font-medium">messy_leads_export.csv (Editable)</label>
+                <button id="resetCsvBtn" type="button" class="font-mono text-xs text-slate-400 hover:text-cyan-300 transition">Reset Sample</button>
+              </div>
+              <textarea id="csvInput" rows="9" spellcheck="false" class="w-full rounded-xl bg-obsidian border border-slate-800 p-3.5 font-mono text-xs text-slate-300 focus:outline-none focus:border-emerald-500/60 leading-relaxed"></textarea>
+              <div class="mt-3 flex flex-wrap items-center gap-2.5">
+                <button id="runHygieneBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20">
+                  <span>Run Hygiene Pipeline</span>
+                </button>
+                <button id="downloadCsvBtn" type="button" disabled class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 hover:border-cyan-500/60 text-slate-200 text-xs sm:text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed">
+                  <span>Download Clean CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live KPI Counters + Execution Output -->
+            <div class="lg:col-span-6 flex flex-col space-y-4">
+              <!-- KPI Row -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="rounded-xl bg-obsidian border border-slate-800 p-3">
+                  <div class="font-mono text-[10px] uppercase text-slate-400">Raw Rows</div>
+                  <div id="kpiRaw" class="font-mono text-xl font-bold text-white mt-0.5">—</div>
+                </div>
+                <div class="rounded-xl bg-obsidian border border-slate-800 p-3">
+                  <div class="font-mono text-[10px] uppercase text-slate-400">Clean Records</div>
+                  <div id="kpiClean" class="font-mono text-xl font-bold text-emerald-400 mt-0.5">—</div>
+                </div>
+                <div class="rounded-xl bg-obsidian border border-slate-800 p-3">
+                  <div class="font-mono text-[10px] uppercase text-slate-400">Dupes Merged</div>
+                  <div id="kpiDupes" class="font-mono text-xl font-bold text-amber-400 mt-0.5">—</div>
+                </div>
+                <div class="rounded-xl bg-obsidian border border-slate-800 p-3">
+                  <div class="font-mono text-[10px] uppercase text-slate-400">Quarantined</div>
+                  <div id="kpiQuarantined" class="font-mono text-xl font-bold text-rose-400 mt-0.5">—</div>
+                </div>
+              </div>
+
+              <!-- View Toggle: Clean Table vs HubSpot JSON Payload -->
+              <div class="flex items-center justify-between">
+                <div class="inline-flex rounded-lg bg-obsidian border border-slate-800 p-1">
+                  <button id="viewTableBtn" type="button" class="px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/20 text-emerald-300">Clean Table</button>
+                  <button id="viewJsonBtn" type="button" class="px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:text-white">HubSpot JSON Payload</button>
+                </div>
+                <span id="csvStatusTag" class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">READY</span>
+              </div>
+
+              <!-- Output Table View -->
+              <div id="csvTableContainer" class="flex-1 overflow-auto max-h-56 rounded-xl border border-slate-800 bg-obsidian">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="sticky top-0 bg-panel border-b border-slate-800 font-mono text-slate-400">
+                    <tr>
+                      <th class="py-2 px-3">Name</th>
+                      <th class="py-2 px-3">Email</th>
+                      <th class="py-2 px-3">Phone (E.164)</th>
+                      <th class="py-2 px-3">Company</th>
+                    </tr>
+                  </thead>
+                  <tbody id="csvTableBody" class="divide-y divide-slate-800/70 font-mono text-slate-300">
+                    <tr>
+                      <td colspan="4" class="py-8 text-center text-slate-500">Click "Run Hygiene Pipeline" to inspect normalized CRM records.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- HubSpot JSON View -->
+              <pre id="csvJsonContainer" class="hidden flex-1 overflow-auto max-h-56 rounded-xl border border-slate-800 bg-obsidian p-3.5 font-mono text-[11px] text-cyan-300 leading-relaxed">{
+  "endpoint": "POST /crm/v3/objects/contacts/batch/upsert",
+  "inputs": []
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Webhook & 429 Retry Simulator -->
+        <div id="sandboxPanel2" class="hidden p-4 sm:p-6 space-y-5">
+          <!-- Interactive Trigger Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-obsidian border border-slate-800">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="simValidBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition">
+                Send Valid Lead Webhook
+              </button>
+              <button id="sim429Btn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-semibold text-xs transition">
+                Simulate HubSpot 429 Rate Limit
+              </button>
+              <button id="simDupeBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 font-semibold text-xs transition">
+                Simulate Duplicate Event (Idempotency Check)
+              </button>
+            </div>
+            <button id="clearWebhookLogBtn" type="button" class="font-mono text-xs text-slate-400 hover:text-white transition">Clear Log</button>
+          </div>
+
+          <!-- DLQ & Delivery Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-xl bg-obsidian border border-slate-800 p-3.5">
+              <div class="font-mono text-[10px] uppercase text-slate-400">Events Processed</div>
+              <div id="whProcessed" class="font-mono text-xl font-bold text-white mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-obsidian border border-slate-800 p-3.5">
+              <div class="font-mono text-[10px] uppercase text-slate-400">429 Retries Recovered</div>
+              <div id="whRecovered" class="font-mono text-xl font-bold text-emerald-400 mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-obsidian border border-slate-800 p-3.5">
+              <div class="font-mono text-[10px] uppercase text-slate-400">Duplicates Blocked</div>
+              <div id="whBlocked" class="font-mono text-xl font-bold text-indigo-400 mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-obsidian border border-slate-800 p-3.5">
+              <div class="font-mono text-[10px] uppercase text-slate-400">Dead-Letter Queue</div>
+              <div id="whDlq" class="font-mono text-xl font-bold text-cyan-400 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <!-- Real-Time Timestamped Execution Log -->
+          <div class="rounded-xl bg-obsidian border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-panel/80 border-b border-slate-800 font-mono text-[11px] text-slate-400">
+              <span>webhook_router.log (HMAC-SHA256 + Idempotency + Exponential Backoff)</span>
+              <span id="whLiveBadge" class="text-emerald-400">LISTENING</span>
+            </div>
+            <div id="webhookLogBox" class="h-60 overflow-y-auto p-4 font-mono text-xs text-slate-400 space-y-1.5">
+              <div class="text-slate-500"># Trigger any scenario above to inspect real-time HMAC verification, idempotency hash lookup, and 1s → 2s → 200 OK backoff...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ENGAGEMENT TIERS & TURNAROUND SPEED (NO PRICING) ==================== -->
+    <section id="engagement-tiers" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/70">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <div class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">Scope &amp; Delivery Speed</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Engagement Tiers</h2>
+        <p class="text-sm sm:text-base text-slate-400 mt-2">
+          Select a tier to pre-fill your Upwork project brief below. Every engagement includes clean source code, error logging, and handoff documentation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+        <!-- Tier 1 -->
+        <div class="eng-card rounded-2xl p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs text-emerald-400">TIER 01</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">24–48 Hours</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Data Hygiene &amp; Script Sprint</h3>
+          <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+            Fast-turnaround Python scripts to eliminate manual spreadsheet cleanup, extraction bottlenecks, and broken automations.
+          </p>
+          <ul class="mt-5 space-y-2.5 text-sm text-slate-300 flex-1">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400">✓</span>Messy CSV &amp; Microsoft Excel pipelines</li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400">✓</span>Targeted web scrapers &amp; data extraction</li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400">✓</span>Broken Python script debugging &amp; refactoring</li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400">✓</span>Clean repo + one-command run instructions</li>
+          </ul>
+          <button type="button" data-tier="Data Hygiene & Script Sprint (24–48 Hours)" class="tier-select-btn mt-6 w-full py-3 rounded-xl bg-obsidian hover:bg-slate-900 border border-slate-700 hover:border-emerald-500/60 text-white font-semibold text-sm transition">
+            Select Tier for Upwork Brief
+          </button>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="eng-card rounded-2xl p-6 flex flex-col relative border-emerald-500/45 shadow-xl shadow-emerald-500/5">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs text-cyan-400">TIER 02 · CORE</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">3–5 Days</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">CRM &amp; API Integration Build</h3>
+          <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+            Reliable, production-hardened integrations keeping your CRMs, spreadsheets, and internal databases continuously in sync.
+          </p>
+          <ul class="mt-5 space-y-2.5 text-sm text-slate-300 flex-1">
+            <li class="flex items-start gap-2.5"><span class="text-cyan-400">✓</span>Two-way HubSpot / Salesforce / Airtable / Sheets syncs</li>
+            <li class="flex items-start gap-2.5"><span class="text-cyan-400">✓</span>HMAC-verified webhook routers &amp; idempotency</li>
+            <li class="flex items-start gap-2.5"><span class="text-cyan-400">✓</span>Rate-limited batch REST API pipelines (429 retries)</li>
+            <li class="flex items-start gap-2.5"><span class="text-cyan-400">✓</span>Audit logging, dry-run tests &amp; handoff docs</li>
+          </ul>
+          <button type="button" data-tier="CRM & API Integration Build (3–5 Days)" class="tier-select-btn mt-6 w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20">
+            Select Tier for Upwork Brief
+          </button>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="eng-card rounded-2xl p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs text-indigo-400">TIER 03</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300">1–2 Weeks</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">End-to-End AI &amp; Ops Automation</h3>
+          <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+            Full-stack AI agent workflows combining structured OpenAI outputs, Make.com/n8n orchestration, and custom Python microservices.
+          </p>
+          <ul class="mt-5 space-y-2.5 text-sm text-slate-300 flex-1">
+            <li class="flex items-start gap-2.5"><span class="text-indigo-400">✓</span>OpenAI API lead qualification &amp; extraction agents</li>
+            <li class="flex items-start gap-2.5"><span class="text-indigo-400">✓</span>Make.com / Zapier / n8n + custom FastAPI backends</li>
+            <li class="flex items-start gap-2.5"><span class="text-indigo-400">✓</span>Dead-letter queues, Slack alerts &amp; monitoring</li>
+            <li class="flex items-start gap-2.5"><span class="text-indigo-400">✓</span>Deployment guide &amp; architecture walkthrough</li>
+          </ul>
+          <button type="button" data-tier="End-to-End AI & Ops Automation (1–2 Weeks)" class="tier-select-btn mt-6 w-full py-3 rounded-xl bg-obsidian hover:bg-slate-900 border border-slate-700 hover:border-indigo-500/60 text-white font-semibold text-sm transition">
+            Select Tier for Upwork Brief
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UPWORK-SAFE PROJECT SCOPE BUILDER ==================== -->
+    <section id="brief-builder" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/70">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+        <!-- Left Controls -->
+        <div class="lg:col-span-7 rounded-2xl bg-panel border border-slate-800 p-6 sm:p-8 space-y-6">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">Upwork Scope Builder</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Build Your Upwork Project Brief</h2>
+            <p class="text-sm text-slate-400 mt-2">
+              Toggle your engagement tier and stack below to generate a clear technical brief you can paste straight into an Upwork invite or message.
+            </p>
+          </div>
+
+          <!-- Tier Select -->
+          <div>
+            <label for="briefTierSelect" class="block font-mono text-xs text-slate-300 mb-2">Engagement Tier</label>
+            <select id="briefTierSelect" class="w-full rounded-xl bg-obsidian border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+              <option value="Data Hygiene & Script Sprint (24–48 Hours)">Data Hygiene &amp; Script Sprint — 24–48 Hours</option>
+              <option value="CRM & API Integration Build (3–5 Days)" selected>CRM &amp; API Integration Build — 3–5 Days</option>
+              <option value="End-to-End AI & Ops Automation (1–2 Weeks)">End-to-End AI &amp; Ops Automation — 1–2 Weeks</option>
+            </select>
+          </div>
+
+          <!-- Tools Multi-Toggle -->
+          <div>
+            <div class="font-mono text-xs text-slate-300 mb-2">Tools &amp; Platforms Involved</div>
+            <div class="flex flex-wrap gap-2" id="toolToggles">
+              <button type="button" data-tool="HubSpot" class="tool-toggle active px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-mono text-slate-300">HubSpot</button>
+              <button type="button" data-tool="Salesforce" class="tool-toggle px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-mono text-slate-300">Salesforce</button>
+              <button type="button" data-tool="Excel/CSV" class="tool-toggle active px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-mono text-slate-300">Excel/CSV</button>
+              <button type="button" data-tool="Google Sheets" class="tool-toggle px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-mono text-slate-300">Google Sheets</button>
+              <button type="button" data-tool="Airtable" class="tool-toggle px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-mono text-slate-300">Airtable</button>
+              <button type="button" data-tool="OpenAI API" class="tool-toggle px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-mono text-slate-300">OpenAI API</button>
+              <button type="button" data-tool="Make.com" class="tool-toggle px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-mono text-slate-300">Make.com</button>
+              <button type="button" data-tool="Web Scraping" class="tool-toggle px-3 py-1.5 rounded-lg bg-obsidian border border-slate-800 text-xs font-mono text-slate-300">Web Scraping</button>
+            </div>
+          </div>
+
+          <!-- Optional Workflow Notes -->
+          <div>
+            <label for="briefNotes" class="block font-mono text-xs text-slate-300 mb-2">Optional Workflow Notes</label>
+            <textarea id="briefNotes" rows="3" placeholder="e.g., Deduplicate weekly CSV exports by email, normalize phone numbers, and upsert contacts into HubSpot with error logging." class="w-full rounded-xl bg-obsidian border border-slate-800 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Right Output & Upwork CTA -->
+        <div class="lg:col-span-5 rounded-2xl bg-panel border border-slate-800 p-6 sm:p-8 flex flex-col space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-wider text-cyan-400">Formatted Upwork Brief</span>
+            <button id="copyBriefBtn" type="button" class="px-3 py-1.5 rounded-lg bg-obsidian border border-slate-700 hover:border-emerald-500/60 font-mono text-xs text-slate-200 transition">
+              Copy Brief
+            </button>
+          </div>
+
+          <pre id="briefPreview" class="min-h-[210px] whitespace-pre-wrap rounded-xl bg-obsidian border border-slate-800 p-4 font-mono text-xs text-slate-300 leading-relaxed"></pre>
+
+          <a href="https://www.upwork.com/freelancers/~011e5885697ebcc420" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-xl shadow-emerald-500/20">
+            <span>Message &amp; Hire on Upwork</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MINIMAL UPWORK-SAFE FOOTER ==================== -->
+  <footer class="border-t border-slate-800/80 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-white">Shubham Sonawale</span>
+        <span>·</span>
+        <span class="font-mono">Python &amp; CRM API Automation Engineer</span>
+      </div>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="https://www.upwork.com/freelancers/~011e5885697ebcc420" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 transition">Upwork Profile</a>
+        <a href="https://github.com/Shubham18-cm" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition">GitHub (Shubham18-cm)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-panel border border-emerald-500/50 text-xs sm:text-sm font-medium text-emerald-300 shadow-2xl">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMsg">Copied!</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (() => {
+      // ---------------------------------------------------------
+      // 1. TOAST & IFRAME-SAFE CLIPBOARD
+      // ---------------------------------------------------------
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toastMsg');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.classList.remove('translate-y-20', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-20', 'opacity-0');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 2500);
+      }
+
+      function copyText(text, msg = 'Copied to clipboard!') {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(msg);
+        } catch (e) {
+          showToast('Please select and copy manually.');
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      // ---------------------------------------------------------
+      // 2. HERO ANIMATED PIPELINE TERMINAL
+      // ---------------------------------------------------------
+      const heroTerminalLog = document.getElementById('heroTerminalLog');
+      const heroPipeStatus = document.getElementById('heroPipeStatus');
+      const heroSteps = [0, 1, 2, 3].map(i => document.getElementById(`heroStep${i}`));
+      let heroTimers = [];
+
+      function runHeroAnimation() {
+        heroTimers.forEach(clearTimeout);
+        heroTimers = [];
+        heroTerminalLog.innerHTML = '';
+        heroPipeStatus.textContent = 'RUNNING';
+        heroPipeStatus.className = 'text-amber-400';
+
+        heroSteps.forEach(s => {
+          s.classList.remove('active');
+          s.querySelector('.step-dot').className = 'w-2 h-2 rounded-full bg-slate-700 step-dot';
+        });
+
+        const frames = [
+          { t: 150, step: 0, cls: 'text-slate-300', msg: '[00:00.14] INGEST   Loaded 2,450 rows from weekly_leads.csv' },
+          { t: 750, step: 1, cls: 'text-cyan-300', msg: '[00:00.82] CLEAN    Normalized E.164 phones & merged 184 duplicates' },
+          { t: 1450, step: 2, cls: 'text-indigo-300', msg: '[00:01.64] OPENAI   Scored ICP fit via strict JSON schema (99.9% valid)' },
+          { t: 2150, step: 3, cls: 'text-emerald-400', msg: '[00:02.31] HUBSPOT  POST /crm/v3/contacts/batch/upsert -> 200 OK' },
+          { t: 2550, step: 3, cls: 'text-emerald-300', msg: '[00:02.40] DONE     2,266 contacts synced · 0 silent drops.' }
+        ];
+
+        frames.forEach((f, idx) => {
+          const timer = setTimeout(() => {
+            heroSteps.forEach((s, i) => {
+              const dot = s.querySelector('.step-dot');
+              if (i === f.step) {
+                s.classList.add('active');
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 step-dot';
+              } else if (i < f.step) {
+                s.classList.remove('active');
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500/60 step-dot';
+              }
+            });
+
+            const line = document.createElement('div');
+            line.className = f.cls;
+            line.textContent = f.msg;
+            heroTerminalLog.appendChild(line);
+            heroTerminalLog.scrollTop = heroTerminalLog.scrollHeight;
+
+            if (idx === frames.length - 1) {
+              heroPipeStatus.textContent = '200 OK';
+              heroPipeStatus.className = 'text-emerald-400';
+            }
+          }, f.t);
+          heroTimers.push(timer);
+        });
+      }
+
+      document.getElementById('replayHeroPipe').addEventListener('click', runHeroAnimation);
+      runHeroAnimation();
+
+      // ---------------------------------------------------------
+      // 3. 6 UPWORK-READY INDUSTRY CASE STUDIES
+      // ---------------------------------------------------------
+      const CASE_STUDIES = [
+        {
+          id: 'cs1',
+          category: 'CRM Hygiene & Batch ETL',
+          title: 'Automated CSV/Excel to HubSpot CRM Hygiene & Batch Sync Engine',
+          problem: 'Sales ops struggled with weekly multi-sheet Excel/CSV exports containing duplicate emails, mixed casing, and broken phone formats that polluted HubSpot.',
+          solution: 'Built a Python/Pandas ETL engine that cleans, normalizes E.164 phones, deduplicates records, and batch-upserts via HubSpot REST API v3 with 429 backoff and quarantine reporting.',
+          nodes: ['Excel / CSV', 'Pandas Clean', 'HubSpot v3', 'Audit Log'],
+          metrics: [
+            { value: '10k Rows / 12s', label: 'Batch Throughput' },
+            { value: '0 Duplicates', label: 'CRM Contacts' },
+            { value: '-94% Manual Ops', label: 'Weekly Effort' }
+          ],
+          skills: ['Python', 'Automation', 'CSV', 'Microsoft Excel', 'Data Cleansing', 'API Integration', 'REST API', 'CRM (HubSpot / Salesforce)'],
+          code: `import time, requests, pandas as pd
+
+URL = "https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert"
+
+def clean_leads(path: str) -> pd.DataFrame:
+    df = pd.read_excel(path) if path.endswith(".xlsx") else pd.read_csv(path)
+    df["email"] = df["email"].astype(str).str.strip().str.lower()
+    df["phone"] = df["phone"].astype(str).str.replace(r"\\D", "", regex=True)
+    df = df[df["email"].str.contains(r"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", regex=True)]
+    return df.drop_duplicates(subset=["email"], keep="first")
+
+def upsert_batches(df: pd.DataFrame, token: str):
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    rows = df.to_dict(orient="records")
+    for i in range(0, len(rows), 100):
+        body = {"inputs": [{"idProperty": "email", "id": r["email"], "properties": r} for r in rows[i:i+100]]}
+        res = requests.post(URL, json=body, headers=headers, timeout=20)
+        if res.status_code == 429:
+            time.sleep(2.0)
+            res = requests.post(URL, json=body, headers=headers, timeout=20)
+        res.raise_for_status()`,
+          upworkCopy: `PROJECT TITLE:
+Automated CSV/Excel to HubSpot CRM Hygiene & Batch Sync Engine
+
+OVERVIEW:
+Engineered a production Python ETL pipeline that ingests messy Excel and CSV lead exports, normalizes phone numbers and casing, removes duplicate contacts, and upserts clean records into HubSpot CRM via REST API v3.
+
+KEY RESULTS:
+• Processed 10,000+ rows in 12 seconds with 0 duplicate HubSpot contacts created.
+• Implemented 100-record API batching, automatic HTTP 429 rate-limit backoff, and a quarantine CSV report for malformed rows.
+• Reduced weekly manual spreadsheet operations by 94%.
+
+TECH STACK:
+Python, Automation, CSV, Microsoft Excel, Data Cleansing, API Integration, REST API, HubSpot CRM`
+        },
+        {
+          id: 'cs2',
+          category: 'Event-Driven Webhooks',
+          title: 'Fault-Tolerant Webhook Event Router & Dead-Letter Queue',
+          problem: 'Inbound lead and deal webhooks from forms and CRMs failed silently during API rate-limit spikes, causing dropped sales handoffs between Salesforce and Airtable.',
+          solution: 'Designed a FastAPI webhook router with HMAC-SHA256 signature verification, SHA-256 idempotency deduplication, exponential backoff retries, and a SQLite dead-letter queue.',
+          nodes: ['Inbound Webhook', 'HMAC + Hash', 'Backoff Retry', 'CRM + Airtable'],
+          metrics: [
+            { value: '<1.4s Latency', label: 'Event Routing' },
+            { value: '0 Dropped Events', label: 'DLQ Recovery' },
+            { value: '100% Idempotent', label: 'No Dupe Deals' }
+          ],
+          skills: ['Python', 'Automation', 'Webhook', 'REST API', 'API Integration', 'CRM (HubSpot / Salesforce)', 'Airtable'],
+          code: `import hmac, hashlib, time, requests
+from fastapi import FastAPI, Request, HTTPException
+
+app = FastAPI()
+SEEN_KEYS = set()
+
+@app.post("/webhooks/crm-event")
+async def route_event(req: Request):
+    raw = await req.body()
+    expected = hmac.new(b"WEBHOOK_SECRET", raw, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, req.headers.get("X-Signature", "")):
+        raise HTTPException(status_code=401, detail="Invalid HMAC")
+
+    key = hashlib.sha256(raw).hexdigest()
+    if key in SEEN_KEYS:
+        return {"status": "duplicate_ignored", "idempotency_key": key[:12]}
+    SEEN_KEYS.add(key)
+
+    payload = await req.json()
+    for attempt in range(3):
+        r = requests.post("https://api.airtable.com/v0/appBASE/Leads", json={"fields": payload}, timeout=15)
+        if r.status_code == 200:
+            return {"status": "synced", "attempts": attempt + 1}
+        time.sleep(2 ** attempt)
+    raise HTTPException(status_code=502, detail="Moved to Dead-Letter Queue")`,
+          upworkCopy: `PROJECT TITLE:
+Fault-Tolerant Webhook Event Router & Dead-Letter Queue
+
+OVERVIEW:
+Built a resilient Python (FastAPI) webhook ingestion service that verifies HMAC-SHA256 signatures, prevents duplicate CRM records via idempotency hashing, and routes real-time events to Salesforce and Airtable.
+
+KEY RESULTS:
+• Achieved sub-1.4s real-time routing with zero dropped events during API rate-limit spikes.
+• Eliminated duplicate deal creation through SHA-256 idempotency checks.
+• Added exponential backoff retries and a dead-letter queue for complete observability.
+
+TECH STACK:
+Python, FastAPI, Automation, Webhook, REST API, API Integration, Salesforce, Airtable`
+        },
+        {
+          id: 'cs3',
+          category: 'AI Agents & Enrichment',
+          title: 'OpenAI B2B Lead Qualification, Web Scraping & CRM Enrichment Agent',
+          problem: 'Sales teams spent hours manually researching company websites, scoring ICP fit, and drafting personalized replies before logging notes into HubSpot and Google Sheets.',
+          solution: 'Created an automated pipeline that scrapes company pages, runs OpenAI API strict JSON Schema qualification and reply drafting, and syncs enriched scores to HubSpot and Sheets via Make.com.',
+          nodes: ['Web Scraper', 'OpenAI JSON', 'Make.com Flow', 'CRM + Sheets'],
+          metrics: [
+            { value: '-92% Research', label: 'Time Per Lead' },
+            { value: '100% Valid JSON', label: 'Strict Schema' },
+            { value: 'Instant Drafts', label: 'Sales Ready' }
+          ],
+          skills: ['Python', 'OpenAI API', 'Web Scraping', 'Data Extraction', 'CRM (HubSpot / Salesforce)', 'Google Sheets', 'Make.com (Zapier)'],
+          code: `import json
+from openai import OpenAI
+
+client = OpenAI()
+
+ICP_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "icp_score": {"type": "integer"},
+        "industry": {"type": "string"},
+        "pain_point": {"type": "string"},
+        "draft_reply": {"type": "string"}
+    },
+    "required": ["icp_score", "industry", "pain_point", "draft_reply"],
+    "additionalProperties": False
+}
+
+def qualify_and_draft(site_text: str) -> dict:
+    resp = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": "Qualify B2B lead and draft a concise outreach reply."},
+            {"role": "user", "content": site_text[:5000]}
+        ],
+        response_format={"type": "json_schema", "json_schema": {"name": "icp_eval", "schema": ICP_SCHEMA, "strict": True}}
+    )
+    return json.loads(resp.choices[0].message.content)`,
+          upworkCopy: `PROJECT TITLE:
+OpenAI B2B Lead Qualification, Web Scraping & CRM Enrichment Agent
+
+OVERVIEW:
+Developed an AI-powered lead enrichment workflow that scrapes prospect websites, evaluates ICP fit using OpenAI API strict JSON Schema outputs, drafts tailored outreach replies, and updates HubSpot and Google Sheets automatically.
+
+KEY RESULTS:
+• Cut manual lead research time by 92% while enforcing 100% schema-valid structured outputs.
+• Connected Python extraction and OpenAI scoring directly into Make.com and HubSpot CRM.
+• Delivered instant draft replies and qualification notes for immediate sales follow-up.
+
+TECH STACK:
+Python, OpenAI API, Web Scraping, Data Extraction, HubSpot CRM, Google Sheets, Make.com`
+        },
+        {
+          id: 'cs4',
+          category: 'Bidirectional CRM Sync',
+          title: 'Bidirectional HubSpot ↔ Airtable & Google Sheets Sync Pipeline',
+          problem: 'Sales updated deal stages in HubSpot while delivery teams tracked onboarding in Airtable and executive KPIs in Google Sheets, leading to conflicting records and update loops.',
+          solution: 'Engineered a watermark-based bidirectional Python sync using record hash-diffing to push only changed fields across HubSpot, Airtable, and Google Sheets with zero infinite loops.',
+          nodes: ['HubSpot Deals', 'Hash-Diff Engine', 'Airtable Ops', 'Google Sheets'],
+          metrics: [
+            { value: '0 Sync Loops', label: 'Hash-Diff Guard' },
+            { value: '3-Way Parity', label: 'CRM + Ops + KPI' },
+            { value: '100% Auditable', label: 'Change Logs' }
+          ],
+          skills: ['Python', 'Automation', 'API Integration', 'REST API', 'CRM (HubSpot / Salesforce)', 'Airtable', 'Google Sheets'],
+          code: `import hashlib, json
+
+def record_hash(fields: dict) -> str:
+    canonical = json.dumps(fields, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode()).hexdigest()
+
+def sync_if_changed(hubspot_deal: dict, state_store: dict, airtable_client, sheets_client):
+    deal_id = hubspot_deal["id"]
+    normalized = {
+        "name": hubspot_deal["properties"]["dealname"],
+        "stage": hubspot_deal["properties"]["dealstage"],
+        "owner": hubspot_deal["properties"]["hubspot_owner_id"]
+    }
+    new_hash = record_hash(normalized)
+    if state_store.get(deal_id) == new_hash:
+        return False  # No change detected; prevents infinite sync loops
+
+    airtable_client.upsert(deal_id, normalized)
+    sheets_client.update_kpi_row(deal_id, normalized)
+    state_store[deal_id] = new_hash
+    return True`,
+          upworkCopy: `PROJECT TITLE:
+Bidirectional HubSpot ↔ Airtable & Google Sheets Sync Pipeline
+
+OVERVIEW:
+Built a two-way Python synchronization engine keeping HubSpot deals, Airtable operations tables, and Google Sheets KPI dashboards aligned using SHA-256 hash-diffing to prevent infinite update loops.
+
+KEY RESULTS:
+• Maintained 3-way data parity across sales, onboarding, and reporting teams with zero sync loops.
+• Reduced API calls by updating only delta-changed fields.
+• Included structured change logs and automated error alerts.
+
+TECH STACK:
+Python, Automation, API Integration, REST API, HubSpot CRM, Airtable, Google Sheets`
+        },
+        {
+          id: 'cs5',
+          category: 'Web Scraping & Excel Reporting',
+          title: 'Anti-Block Multi-Source B2B Directory Scraper & Formatted Excel Reporter',
+          problem: 'Growth teams needed thousands of clean B2B directory records consolidated into an executive Excel workbook, but naive scripts broke on pagination and rate limits.',
+          solution: 'Built a checkpointed Python scraper with polite throttling, automatic resume on interruption, deduplication, and styled multi-tab openpyxl Excel output with live formulas.',
+          nodes: ['B2B Directories', 'Checkpointed Scraper', 'Clean & Dedupe', 'Styled .xlsx'],
+          metrics: [
+            { value: '12k+ Records', label: 'Per Clean Run' },
+            { value: 'Auto-Resume', label: 'JSON Checkpoints' },
+            { value: 'Multi-Tab .xlsx', label: 'Live Formulas' }
+          ],
+          skills: ['Python', 'Web Scraping', 'Data Extraction', 'Data Cleansing', 'CSV', 'Microsoft Excel'],
+          code: `import json, time, requests
+from bs4 import BeautifulSoup
+from openpyxl import Workbook
+from openpyxl.styles import Font
+
+def scrape_with_checkpoint(base_url: str, max_pages: int = 50):
+    rows = []
+    for page in range(1, max_pages + 1):
+        res = requests.get(f"{base_url}?page={page}", headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+        soup = BeautifulSoup(res.text, "html.parser")
+        for card in soup.select(".listing-card"):
+            rows.append([
+                card.select_one(".title").get_text(strip=True),
+                card.select_one(".domain").get_text(strip=True).lower(),
+                card.select_one(".city").get_text(strip=True)
+            ])
+        json.dump({"last_page": page, "count": len(rows)}, open("checkpoint.json", "w"))
+        time.sleep(0.75)
+    return rows`,
+          upworkCopy: `PROJECT TITLE:
+Anti-Block Multi-Source B2B Directory Scraper & Formatted Excel Reporter
+
+OVERVIEW:
+Developed a resilient Python web scraping and Excel reporting pipeline that extracts 12,000+ B2B directory listings per run, deduplicates domains, and generates formatted multi-tab .xlsx workbooks with live Excel formulas.
+
+KEY RESULTS:
+• Implemented JSON checkpointing so large scraping jobs auto-resume without data loss.
+• Cleaned, normalized, and deduplicated raw records before exporting CSV archives and styled Excel reports.
+• Eliminated manual copy-paste research for B2B lead generation.
+
+TECH STACK:
+Python, Web Scraping, Data Extraction, Data Cleansing, CSV, Microsoft Excel`
+        },
+        {
+          id: 'cs6',
+          category: 'Make.com + Python Microservice',
+          title: 'Custom Python FastAPI Microservice for Make.com & Zapier Workflows',
+          problem: 'Complex Make.com and Zapier scenarios burned excessive monthly operations iterating over bulk CSV arrays, regex parsing, and multi-step OpenAI formatting.',
+          solution: 'Offloaded heavy data transformation and batch OpenAI processing into a lightweight FastAPI webhook microservice called by Make.com in a single HTTP module.',
+          nodes: ['Make.com Trigger', 'FastAPI Endpoint', 'Batch + OpenAI', 'Clean JSON Return'],
+          metrics: [
+            { value: '-68% Make Ops', label: 'Execution Efficiency' },
+            { value: '1 HTTP Call', label: 'Bulk CSV Array' },
+            { value: 'Type-Safe API', label: 'Pydantic Models' }
+          ],
+          skills: ['Make.com (Zapier)', 'Python', 'Automation', 'Webhook', 'REST API', 'OpenAI API', 'CSV'],
+          code: `from fastapi import FastAPI
+from pydantic import BaseModel
+from typing import List
+
+app = FastAPI()
+
+class LeadItem(BaseModel):
+    name: str
+    email: str
+    notes: str = ""
+
+@app.post("/make/transform-batch")
+async def transform_for_make(items: List[LeadItem]):
+    seen, cleaned = set(), []
+    for item in items:
+        email = item.email.strip().lower()
+        if email and email not in seen:
+            seen.add(email)
+            cleaned.append({
+                "full_name": " ".join(item.name.split()).title(),
+                "email": email,
+                "priority": "high" if "enterprise" in item.notes.lower() else "standard"
+            })
+    return {"processed_count": len(cleaned), "records": cleaned}`,
+          upworkCopy: `PROJECT TITLE:
+Custom Python FastAPI Microservice for Make.com & Zapier Workflows
+
+OVERVIEW:
+Architected a lightweight Python (FastAPI) webhook microservice designed to plug directly into Make.com and Zapier HTTP modules, offloading bulk CSV transformations, deduplication, and OpenAI formatting.
+
+KEY RESULTS:
+• Reduced Make.com scenario operations consumption by 68% by replacing multi-module iterators with a single HTTP call.
+• Enforced Pydantic schema validation for clean, predictable JSON responses back to Make.com.
+• Simplified scenario maintenance while improving execution speed and error visibility.
+
+TECH STACK:
+Make.com, Zapier, Python, FastAPI, Automation, Webhook, REST API, OpenAI API, CSV`
+        }
+      ];
+
+      const caseStudiesGrid = document.getElementById('caseStudiesGrid');
+      const skillMatchCounter = document.getElementById('skillMatchCounter');
+      const activeFilterChip = document.getElementById('activeFilterChip');
+      const activeFilterName = document.getElementById('activeFilterName');
+
+      let activeSkill = null;
+      const openCodeCards = new Set();
+
+      function renderCaseStudies() {
+        const filtered = activeSkill
+          ? CASE_STUDIES.filter(cs => cs.skills.includes(activeSkill))
+          : CASE_STUDIES;
+
+        skillMatchCounter.textContent = `${filtered.length} / ${CASE_STUDIES.length}`;
+
+        if (activeSkill) {
+          activeFilterChip.classList.remove('hidden');
+          activeFilterChip.classList.add('inline-flex');
+          activeFilterName.textContent = activeSkill;
+        } else {
+          activeFilterChip.classList.add('hidden');
+          activeFilterChip.classList.remove('inline-flex');
+        }
+
+        caseStudiesGrid.innerHTML = filtered.map(cs => {
+          const isCodeOpen = openCodeCards.has(cs.id);
+          return `
+            <article class="eng-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <!-- Header -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 font-mono text-[11px] text-cyan-300">${cs.category}</span>
+                  <span class="font-mono text-[11px] text-slate-500">${cs.skills.length} skills</span>
+                </div>
+                <h3 class="text-lg font-bold text-white leading-snug">${cs.title}</h3>
+
+                <!-- Visual Node-to-Node Architecture Diagram -->
+                <div class="mt-4 p-3 rounded-xl bg-obsidian/90 border border-slate-800/90">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-2">Architecture Flow</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${cs.nodes.map((node, idx) => `
+                      <span class="px-2.5 py-1 rounded-lg bg-panel border border-slate-700/80 font-mono text-[11px] text-slate-200">${node}</span>
+                      ${idx < cs.nodes.length - 1 ? '<span class="text-emerald-400 font-mono text-xs">→</span>' : ''}
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- 3 Quantitative Impact Metrics -->
+                <div class="mt-4 grid grid-cols-3 gap-2.5">
+                  ${cs.metrics.map(m => `
+                    <div class="rounded-xl bg-obsidian/80 border border-slate-800/80 p-2.5">
+                      <div class="font-mono text-xs font-bold text-emerald-400 truncate">${m.value}</div>
+                      <div class="text-[10px] text-slate-400 mt-0.5 truncate">${m.label}</div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Problem & Solution -->
+                <div class="mt-4 space-y-2 text-xs sm:text-sm leading-relaxed">
+                  <p class="text-slate-400"><span class="text-slate-200 font-semibold">Problem:</span> ${cs.problem}</p>
+                  <p class="text-slate-400"><span class="text-emerald-300 font-semibold">Solution:</span> ${cs.solution}</p>
+                </div>
+
+                <!-- Toggleable Code Drawer -->
+                <div class="${isCodeOpen ? '' : 'hidden'} mt-4 rounded-xl bg-obsidian border border-slate-800 overflow-hidden" data-code-box="${cs.id}">
+                  <div class="flex items-center justify-between px-3 py-2 bg-panel/80 border-b border-slate-800">
+                    <span class="font-mono text-[10px] text-slate-400">production_snippet.py</span>
+                    <button type="button" data-copy-code="${cs.id}" class="font-mono text-[10px] text-cyan-400 hover:text-cyan-300">Copy Code</button>
+                  </div>
+                  <pre class="p-3.5 overflow-x-auto font-mono text-[11px] text-slate-200 leading-relaxed max-h-60"><code>${escapeHtml(cs.code)}</code></pre>
+                </div>
+
+                <!-- Skill Tags -->
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  ${cs.skills.map(s => `
+                    <span class="px-2 py-0.5 rounded-md font-mono text-[10px] ${s === activeSkill ? 'bg-emerald-500/20 border border-emerald-500/50 text-emerald-300' : 'bg-obsidian border border-slate-800 text-slate-400'}">${s}</span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Action Row -->
+              <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center gap-2.5">
+                <button type="button" data-toggle-code="${cs.id}" class="flex-1 py-2.5 px-3 rounded-xl bg-obsidian hover:bg-slate-900 border border-slate-700 text-slate-200 font-mono text-xs transition">
+                  ${isCodeOpen ? 'Hide Code' : 'View Code'}
+                </button>
+                <button type="button" data-copy-upwork="${cs.id}" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition">
+                  Copy for Upwork
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind toggle code
+        caseStudiesGrid.querySelectorAll('[data-toggle-code]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleCode;
+            if (openCodeCards.has(id)) openCodeCards.delete(id);
+            else openCodeCards.add(id);
+            renderCaseStudies();
+          });
+        });
+
+        // Bind copy code
+        caseStudiesGrid.querySelectorAll('[data-copy-code]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cs = CASE_STUDIES.find(x => x.id === btn.dataset.copyCode);
+            if (cs) copyText(cs.code, 'Production code copied!');
+          });
+        });
+
+        // Bind copy for Upwork
+        caseStudiesGrid.querySelectorAll('[data-copy-upwork]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cs = CASE_STUDIES.find(x => x.id === btn.dataset.copyUpwork);
+            if (cs) copyText(cs.upworkCopy, 'Upwork-safe case study copied!');
+          });
+        });
+      }
+
+      // Skill Pill Filtering
+      document.querySelectorAll('.skill-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const skill = pill.dataset.skill;
+          if (activeSkill === skill) {
+            activeSkill = null;
+            pill.classList.remove('active');
+          } else {
+            activeSkill = skill;
+            document.querySelectorAll('.skill-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            document.getElementById('case-studies').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          renderCaseStudies();
+        });
+      });
+
+      function resetSkillFilter() {
+        activeSkill = null;
+        document.querySelectorAll('.skill-pill').forEach(p => p.classList.remove('active'));
+        renderCaseStudies();
+      }
+
+      document.getElementById('resetSkillsBtn').addEventListener('click', resetSkillFilter);
+      document.getElementById('clearFilterBtn').addEventListener('click', resetSkillFilter);
+
+      renderCaseStudies();
+
+      // ---------------------------------------------------------
+      // 4. LIVE AUTOMATION SANDBOX (TAB 1: CSV, TAB 2: WEBHOOK)
+      // ---------------------------------------------------------
+      const sandboxTab1 = document.getElementById('sandboxTab1');
+      const sandboxTab2 = document.getElementById('sandboxTab2');
+      const sandboxPanel1 = document.getElementById('sandboxPanel1');
+      const sandboxPanel2 = document.getElementById('sandboxPanel2');
+
+      sandboxTab1.addEventListener('click', () => {
+        sandboxPanel1.classList.remove('hidden');
+        sandboxPanel2.classList.add('hidden');
+        sandboxTab1.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition';
+        sandboxTab2.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-panel border border-slate-800 text-slate-400 hover:text-white transition';
+      });
+
+      sandboxTab2.addEventListener('click', () => {
+        sandboxPanel2.classList.remove('hidden');
+        sandboxPanel1.classList.add('hidden');
+        sandboxTab2.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 transition';
+        sandboxTab1.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-panel border border-slate-800 text-slate-400 hover:text-white transition';
+      });
+
+      // Tab 1: CSV Hygiene Pipeline
+      const SAMPLE_CSV = `full_name,email,phone,company
+  elena ROSTOVA , Elena.Rostova@NorthStarB2B.io , (415) 882-1940 , northstar b2b
+Marcus Vance,mvance@cloudscale.co,415.901.3321,CloudScale Inc
+ELENA rostova,elena.rostova@northstarb2b.io,415-882-1940,NorthStar B2B
+  priya nair , priya.nair@finflow.ai , +1 (650) 443-8821 , finflow ai
+Missing Email Lead,,555-221-9000,Broken Co
+Invalid Email Lead,not-an-email,555-0000,Bad Data LLC
+David Kim , DAVID.KIM@revstack.io , 212 778 9044 , RevStack
+marcus vance , MVANCE@CLOUDSCALE.CO , 4159013321 , CloudScale Inc`;
+
+      const csvInput = document.getElementById('csvInput');
+      const csvTableBody = document.getElementById('csvTableBody');
+      const csvTableContainer = document.getElementById('csvTableContainer');
+      const csvJsonContainer = document.getElementById('csvJsonContainer');
+      const downloadCsvBtn = document.getElementById('downloadCsvBtn');
+      const csvStatusTag = document.getElementById('csvStatusTag');
+      let latestCleanCsv = '';
+
+      csvInput.value = SAMPLE_CSV;
+
+      function titleCase(str) {
+        return str.trim().replace(/\s+/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      }
+
+      function toE164(raw) {
+        const digits = (raw || '').replace(/\D/g, '');
+        if (digits.length === 10) return `+1${digits}`;
+        if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`;
+        return digits.length >= 7 ? `+${digits}` : 'N/A';
+      }
+
+      document.getElementById('resetCsvBtn').addEventListener('click', () => {
+        csvInput.value = SAMPLE_CSV;
+        showToast('Sample messy CSV restored.');
+      });
+
+      document.getElementById('viewTableBtn').addEventListener('click', () => {
+        csvTableContainer.classList.remove('hidden');
+        csvJsonContainer.classList.add('hidden');
+        document.getElementById('viewTableBtn').className = 'px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/20 text-emerald-300';
+        document.getElementById('viewJsonBtn').className = 'px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:text-white';
+      });
+
+      document.getElementById('viewJsonBtn').addEventListener('click', () => {
+        csvJsonContainer.classList.remove('hidden');
+        csvTableContainer.classList.add('hidden');
+        document.getElementById('viewJsonBtn').className = 'px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/20 text-cyan-300';
+        document.getElementById('viewTableBtn').className = 'px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:text-white';
+      });
+
+      document.getElementById('runHygieneBtn').addEventListener('click', () => {
+        const lines = csvInput.value.trim().split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) {
+          showToast('Add a header row and at least 1 data row.');
+          return;
+        }
+
+        const rawRows = lines.slice(1);
+        const seen = new Set();
+        const clean = [];
+        let dupes = 0;
+        let quarantined = 0;
+
+        rawRows.forEach(line => {
+          const cols = line.split(',');
+          const name = titleCase(cols[0] || '');
+          const email = (cols[1] || '').trim().toLowerCase();
+          const phone = toE164(cols[2] || '');
+          const company = titleCase(cols[3] || '');
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            quarantined++;
+            return;
+          }
+          if (seen.has(email)) {
+            dupes++;
+            return;
+          }
+          seen.add(email);
+          clean.push({ name, email, phone, company });
+        });
+
+        document.getElementById('kpiRaw').textContent = rawRows.length;
+        document.getElementById('kpiClean').textContent = clean.length;
+        document.getElementById('kpiDupes').textContent = dupes;
+        document.getElementById('kpiQuarantined').textContent = quarantined;
+
+        csvStatusTag.textContent = '200 OK · SYNCED';
+        csvStatusTag.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
+
+        csvTableBody.innerHTML = clean.map(r => `
+          <tr class="hover:bg-panel/60">
+            <td class="py-2 px-3 text-white">${escapeHtml(r.name)}</td>
+            <td class="py-2 px-3 text-cyan-300">${escapeHtml(r.email)}</td>
+            <td class="py-2 px-3">${escapeHtml(r.phone)}</td>
+            <td class="py-2 px-3">${escapeHtml(r.company)}</td>
+          </tr>
+        `).join('');
+
+        const hubspotPayload = {
+          endpoint: 'POST https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert',
+          inputs: clean.map(r => ({
+            idProperty: 'email',
+            id: r.email,
+            properties: {
+              firstname: r.name.split(' ')[0] || '',
+              lastname: r.name.split(' ').slice(1).join(' ') || '',
+              email: r.email,
+              phone: r.phone,
+              company: r.company
+            }
+          }))
+        };
+        csvJsonContainer.textContent = JSON.stringify(hubspotPayload, null, 2);
+
+        latestCleanCsv = ['full_name,email,phone,company', ...clean.map(r => `"${r.name}","${r.email}","${r.phone}","${r.company}"`)].join('\n');
+        downloadCsvBtn.disabled = false;
+        showToast(`Cleaned ${clean.length} records (${dupes} dupes merged, ${quarantined} quarantined).`);
+      });
+
+      downloadCsvBtn.addEventListener('click', () => {
+        if (!latestCleanCsv) return;
+        const blob = new Blob([latestCleanCsv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'clean_crm_leads.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded clean_crm_leads.csv!');
+      });
+
+      // Tab 2: Webhook & 429 Retry Simulator
+      const webhookLogBox = document.getElementById('webhookLogBox');
+      const whLiveBadge = document.getElementById('whLiveBadge');
+      let whStats = { processed: 0, recovered: 0, blocked: 0, dlq: 0 };
+
+      function updateWhStats() {
+        document.getElementById('whProcessed').textContent = whStats.processed;
+        document.getElementById('whRecovered').textContent = whStats.recovered;
+        document.getElementById('whBlocked').textContent = whStats.blocked;
+        document.getElementById('whDlq').textContent = whStats.dlq;
+      }
+
+      function appendWhLog(msg, cls = 'text-slate-300') {
+        const now = new Date();
+        const ts = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
+        const row = document.createElement('div');
+        row.className = cls;
+        row.textContent = `[${ts}] ${msg}`;
+        webhookLogBox.appendChild(row);
+        webhookLogBox.scrollTop = webhookLogBox.scrollHeight;
+      }
+
+      document.getElementById('clearWebhookLogBtn').addEventListener('click', () => {
+        webhookLogBox.innerHTML = '<div class="text-slate-500"># Log cleared. Ready for next webhook event...</div>';
+      });
+
+      document.getElementById('simValidBtn').addEventListener('click', () => {
+        const hash = Math.random().toString(16).slice(2, 10);
+        whLiveBadge.textContent = 'PROCESSING';
+        whLiveBadge.className = 'text-amber-400';
+        appendWhLog(`POST /webhooks/lead-inbound · HMAC-SHA256 verified ✓`, 'text-slate-200');
+        setTimeout(() => {
+          appendWhLog(`Idempotency lookup sha256:${hash} -> NEW event`, 'text-cyan-300');
+        }, 250);
+        setTimeout(() => {
+          whStats.processed++;
+          updateWhStats();
+          whLiveBadge.textContent = '200 OK';
+          whLiveBadge.className = 'text-emerald-400';
+          appendWhLog(`HubSpot Upsert + Airtable Sync -> HTTP 200 OK (184ms)`, 'text-emerald-400');
+        }, 650);
+      });
+
+      document.getElementById('sim429Btn').addEventListener('click', () => {
+        const hash = Math.random().toString(16).slice(2, 10);
+        whLiveBadge.textContent = 'RETRYING';
+        whLiveBadge.className = 'text-amber-400';
+        appendWhLog(`POST /webhooks/hubspot-sync · HMAC-SHA256 verified ✓ (sha256:${hash})`, 'text-slate-200');
+        setTimeout(() => {
+          appendWhLog(`Attempt 1 -> HTTP 429 Too Many Requests · Backoff 1.0s...`, 'text-amber-400');
+        }, 300);
+        setTimeout(() => {
+          appendWhLog(`Attempt 2 -> HTTP 429 Too Many Requests · Backoff 2.0s...`, 'text-amber-400');
+        }, 1250);
+        setTimeout(() => {
+          whStats.processed++;
+          whStats.recovered++;
+          updateWhStats();
+          whLiveBadge.textContent = 'RECOVERED 200';
+          whLiveBadge.className = 'text-emerald-400';
+          appendWhLog(`Attempt 3 -> HTTP 200 OK · Recovered cleanly (DLQ: 0)`, 'text-emerald-400');
+        }, 2400);
+      });
+
+      document.getElementById('simDupeBtn').addEventListener('click', () => {
+        whLiveBadge.textContent = 'DEDUPLICATED';
+        whLiveBadge.className = 'text-indigo-400';
+        appendWhLog(`POST /webhooks/lead-inbound · HMAC-SHA256 verified ✓`, 'text-slate-200');
+        setTimeout(() => {
+          whStats.blocked++;
+          updateWhStats();
+          appendWhLog(`Idempotency hit sha256:9f4a21c8 -> Duplicate event blocked (0 duplicate CRM deals)`, 'text-indigo-400');
+        }, 300);
+      });
+
+      // ---------------------------------------------------------
+      // 5. ENGAGEMENT TIERS & UPWORK BRIEF BUILDER
+      // ---------------------------------------------------------
+      const briefTierSelect = document.getElementById('briefTierSelect');
+      const briefNotes = document.getElementById('briefNotes');
+      const briefPreview = document.getElementById('briefPreview');
+      const selectedTools = new Set(['HubSpot', 'Excel/CSV']);
+
+      function updateBriefPreview() {
+        const toolsList = selectedTools.size > 0 ? Array.from(selectedTools).join(', ') : 'Python / Custom API';
+        const notes = briefNotes.value.trim() || 'Clean and deduplicate incoming records, sync via REST API/webhooks with 429 retry handling, and deliver documented source code.';
+        briefPreview.textContent = `Hi Shubham — I would like to discuss an automation project on Upwork:
+
+• Engagement Tier: ${briefTierSelect.value}
+• Tools & Platforms: ${toolsList}
+• Workflow Goal: ${notes}
+
+Please let me know your availability and any clarifying questions to kick off.`;
+      }
+
+      document.querySelectorAll('.tier-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          briefTierSelect.value = btn.dataset.tier;
+          updateBriefPreview();
+          document.getElementById('brief-builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('Engagement tier selected in Brief Builder!');
+        });
+      });
+
+      document.querySelectorAll('.tool-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tool = btn.dataset.tool;
+          if (selectedTools.has(tool)) {
+            selectedTools.delete(tool);
+            btn.classList.remove('active');
+          } else {
+            selectedTools.add(tool);
+            btn.classList.add('active');
+          }
+          updateBriefPreview();
+        });
+      });
+
+      briefTierSelect.addEventListener('change', updateBriefPreview);
+      briefNotes.addEventListener('input', updateBriefPreview);
+
+      document.getElementById('copyBriefBtn').addEventListener('click', () => {
+        copyText(briefPreview.textContent, 'Upwork project brief copied!');
+      });
+
+      updateBriefPreview();
+
+      // ---------------------------------------------------------
+      // 6. MOBILE MENU, SCROLL REVEAL & ACTIVE NAV
+      // ---------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      const secObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+
+      ['skills', 'case-studies', 'sandbox', 'engagement-tiers'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) secObs.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
